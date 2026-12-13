@@ -21,11 +21,19 @@ async function handle(msg) {
   s.streak ||= 0;
   s.best ||= 0;
   s.history ||= []; // true = stayed under the limit, newest last
+    // Heatmap log: one entry per finished day
+  if (!s.log) {
+    const shift = (n) => new Date(Date.parse(s.day) + n * 86400000).toISOString().slice(0, 10);
+    s.log = {};
+    s.history.forEach((won, i) => (s.log[shift(i - s.history.length)] = { won }));
+    s.logStart = shift(-s.history.length);
+  }
 
   // New day: score the last one. Days you never opened YouTube are wins.
   const gap = daysBetween(s.day, now);
   if (gap > 0) {
     const won = s.ms <= s.limit * 60000;
+    s.log[s.day] = { won, ms: s.ms };
     const skipped = gap - 1;
     s.streak = (won ? s.streak + 1 : 0) + skipped;
     s.history = [...s.history, won, ...Array(Math.min(skipped, 6)).fill(true)].slice(-6);
@@ -48,11 +56,14 @@ async function handle(msg) {
   }
 
   await chrome.storage.local.set(s);
+  
   return {
     ms: s.ms, limit: s.limit, nextLimit: s.nextLimit,
     streak: s.streak, best: s.best, history: s.history,
     days: daysBetween(s.firstDay, now) + 1,
+    log: s.log, logStart: s.logStart, today: now
   };
+
 }
 
 // Run updates one at a time so simultaneous tabs don't overwrite each other.

@@ -65,7 +65,7 @@ function render({ ms, limit, nextLimit, streak, best, history, days }) {
   const next = RANKS.find(([n]) => n > current);
 
   panel.classList.toggle("yf-over", over);
-  set("#yf-streak", `🔥 ${current}-day streak`);
+  set("#yf-streak", ` ${current}-day streak`);
   set("#yf-rank",
     `${rank} rank. ` +
     (next ? `${next[0] - current} more days to ${next[1]}. ` : "Top rank reached. ") +

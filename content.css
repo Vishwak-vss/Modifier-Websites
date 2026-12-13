@@ -34,3 +34,17 @@ html[dark] { --yf-bg: #0f0f0f; --yf-text: #f1f1f1; --yf-muted: #aaa; --yf-chip: 
 }
 #yf-limits button[aria-pressed="true"] { background: var(--yf-text); color: var(--yf-bg); }
 #yf-days { font-size: 13px; }
+
+#yf-week { display: none; }
+#yf-flame { flex: none; aspect-ratio: 7 / 6; animation: yf-flicker 1.6s ease-in-out infinite alternate;
+  transform-origin: bottom; filter: drop-shadow(0 0 14px currentColor); }
+@keyframes yf-flicker { to { transform: scale(.97, 1.05) skewX(2deg); } }
+@media (prefers-reduced-motion: reduce) { #yf-flame { animation: none; } }
+
+#yf-map { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px);
+  grid-auto-columns: 11px; gap: 3px; max-width: 100%; overflow-x: auto; padding: 4px; }
+#yf-map i { border-radius: 2px; background: var(--yf-chip); }
+#yf-map .won { background: #4ca66a; }
+#yf-map .great { background: #2ecc71; }
+#yf-map .lost { background: #f03; }
+#yf-map .today { outline: 2px solid var(--yf-muted); }
