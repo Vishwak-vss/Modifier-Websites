@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Focus",
+  "version": "1.1.0",
+  "description": "Blocks Shorts, replaces the home feed with your usage stats, and focuses the search bar.",
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "block_shorts", "enabled": true, "path": "rules.json" }]
+  },
+  "content_scripts": [{
+    "matches": ["*://www.youtube.com/*"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_start"
+  }]
+}
